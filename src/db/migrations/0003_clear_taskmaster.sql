@@ -1,0 +1,1 @@
+ALTER TABLE "memories" ADD COLUMN "embedding_status" text DEFAULT 'ready' NOT NULL;

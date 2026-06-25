@@ -1,0 +1,40 @@
+{
+	"name": "t-super",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "tsx --env-file=.env src/index.ts",
+		"mcp": "tsx --env-file=.env src/mcp/index.ts",
+		"demo:seed": "tsx --env-file=.env demo/seed.ts",
+		"demo:run": "tsx --env-file=.env demo/scenario.ts",
+		"test": "dotenv -e .env -- vitest run",
+		"test:watch": "dotenv -e .env -- vitest",
+		"typecheck": "tsc --noEmit",
+		"eval": "dotenv -e .env -- tsx eval/index.ts",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "tsx --env-file=.env src/db/migrate.ts",
+		"admin:build": "pnpm --prefix admin build",
+		"admin:dev": "pnpm --prefix admin dev",
+		"db:clear": "tsx --env-file=.env scripts/clear-db.ts"
+	},
+	"dependencies": {
+		"@google/genai": "^2.10.0",
+		"@hono/node-server": "^2.0.6",
+		"@hono/zod-validator": "^0.8.0",
+		"@modelcontextprotocol/sdk": "^1.29.0",
+		"drizzle-orm": "0.45.2",
+		"hono": "^4.12.27",
+		"postgres": "3.4.9",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.1",
+		"@types/node": "^26.0.0",
+		"dotenv-cli": "^11.0.0",
+		"drizzle-kit": "0.31.10",
+		"tsx": "4.22.4",
+		"typescript": "6.0.3",
+		"vitest": "4.1.9"
+	}
+}

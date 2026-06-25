@@ -1,0 +1,55 @@
+{
+	"version": "7",
+	"dialect": "postgresql",
+	"entries": [
+		{
+			"idx": 0,
+			"version": "7",
+			"when": 1781835647759,
+			"tag": "0000_material_chamber",
+			"breakpoints": true
+		},
+		{
+			"idx": 1,
+			"version": "7",
+			"when": 1750550400000,
+			"tag": "0001_workflow_uq",
+			"breakpoints": true
+		},
+		{
+			"idx": 2,
+			"version": "7",
+			"when": 1750636800000,
+			"tag": "0002_workflow_uq_constraint",
+			"breakpoints": true
+		},
+		{
+			"idx": 3,
+			"version": "7",
+			"when": 1782298448865,
+			"tag": "0003_clear_taskmaster",
+			"breakpoints": true
+		},
+		{
+			"idx": 4,
+			"version": "7",
+			"when": 1782299080407,
+			"tag": "0004_short_komodo",
+			"breakpoints": true
+		},
+		{
+			"idx": 5,
+			"version": "7",
+			"when": 1782358122280,
+			"tag": "0005_nosy_mimic",
+			"breakpoints": true
+		},
+		{
+			"idx": 6,
+			"version": "7",
+			"when": 1782359634473,
+			"tag": "0006_sleepy_warlock",
+			"breakpoints": true
+		}
+	]
+}

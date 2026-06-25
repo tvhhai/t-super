@@ -1,0 +1,8 @@
+.idea/
+.codegraph/*.lock
+node_modules/
+dist/
+.env
+*.tsbuildinfo
+supabase/.branches/
+supabase/.temp/
