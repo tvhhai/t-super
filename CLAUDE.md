@@ -6,21 +6,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 T-super is a **proposed** governed memory infrastructure for enterprise AI agents — a memory engine (schema, lifecycle, permission-aware retrieval, provenance, workflow state, SDK/API) rather than another RAG framework. RAG is meant to be one retrieval technique inside it, not the foundation. See [docs/business/overview.md](docs/business/overview.md) for the full positioning and [docs/business/competitive-analysis.md](docs/business/competitive-analysis.md) for why the core shouldn't be built on LangChain/LlamaIndex/RAG-Anything.
 
-**Current state: Phase 4 (partial) implemented and running.** The repo has working source code under `src/`, a Hono HTTP server (`pnpm start`), an MCP stdio server (`pnpm mcp`), 118 tests passing against Supabase cloud, a runnable customer-support demo (`pnpm demo:seed` + `pnpm demo:run`), and an **Admin UI** served at `/admin/*`. Full governance lifecycle: write, recall, dispute, review/approve/reject, provenance, session summarization, workflow state, explain, stats, entity recall. JWT Bearer auth (HS256, `JWT_SECRET`), role-based gate on reviewer/admin endpoints, tenant rate limiting (200 req/min). Phase 4 follow-on: Enterprise SSO, connector framework, multimodal ingestion, advanced reranking.
-
-## docs/
-
-MD files are the source of truth; each has a collocated HTML viewer (`docs/_html/`) that should be regenerated, never hand-edited, when the MD changes. Full conventions (folder purposes, path mapping, rendering rules) live in [docs/AGENTS.md](docs/AGENTS.md) — read it before touching anything under `docs/`. The reader shell is `docs/index.html`, navigation is driven by `docs/docs.manifest.js`.
-
-Key docs:
-
-- [docs/business/overview.md](docs/business/overview.md) — what T-super is and why.
-- [docs/business/requirements.md](docs/business/requirements.md) — MVP scope, functional/non-functional requirements.
-- [docs/architecture/overview.md](docs/architecture/overview.md) + [docs/architecture/decisions/](docs/architecture/decisions/) — proposed architecture, data model, ADRs.
-- [docs/engineering/api.md](docs/engineering/api.md) — current REST contract for all endpoints: `remember`, `recall`, `dispute`, `listReview`, `approveMemory`, `rejectMemory`, `getProvenance`, `summarizeSession`, `updateWorkflowState`, plus the planned `explain` API. Also documents the MCP server.
-- [docs/product/roadmap.md](docs/product/roadmap.md) — phased roadmap and initial backlog.
-- [docs/release/RELEASE_NOTES.md](docs/release/RELEASE_NOTES.md) — product journal: baseline + newest-first changelog of every meaningful doc/product change, so the project's evolution is readable without `git log`. **Add an entry here for any meaningful structural change to `docs/`** (new domain, reorganization, restyle, audit) — see [docs/AGENTS.md → Release notes](docs/AGENTS.md#release-notes) for the entry format and the newest-on-top/append-only rule.
-
 ## Commands
 
 ```bash
@@ -40,17 +25,6 @@ pnpm admin:dev        # start admin Vite dev server (for UI development)
 ## Source layout
 
 ```
-admin/                        # Admin UI (Vite + React 18 SPA, served at /admin/*)
-  src/
-    App.tsx                   # Tab switcher — auto-navigates to Settings if no token
-    api.ts                    # apiFetch() — injects Authorization header; getSettings/saveSettings/clearSettings
-    types.ts                  # ReviewListItem, ReviewListResult, TenantStats
-    tabs/
-      ReviewQueue.tsx         # POST /memories/review → table; approve/reject per row
-      Stats.tsx               # POST /stats → stat cards + Recharts BarChart
-      Settings.tsx            # JWT token + tenantId + userId → localStorage
-  package.json                # Vite, React, Tailwind, shadcn, Recharts
-  vite.config.ts              # base: "/admin/", outDir: "dist"
 
 src/
   index.ts                    # HTTP server entrypoint
